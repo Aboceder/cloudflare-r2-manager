@@ -50,6 +50,7 @@ function UploadForm({ onUploadSuccess }: { onUploadSuccess: () => void }) {
       }
       toast.style = Toast.Style.Success;
       toast.title = `Uploaded successfully (${files.length} files)`;
+      await open("raycast://confetti");
       onUploadSuccess();
       pop();
     } catch (error) {
@@ -133,7 +134,7 @@ export default function Command() {
     } else {
       const presigned = await getPresignedUrl(key);
       await Clipboard.copy(presigned);
-      showToast({ style: Toast.Style.Success, title: "Presigned URL copied (1 hour)" });
+      showToast({ style: Toast.Style.Success, title: "Presigned URL copied" });
     }
   };
 

@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "cloudflare-r2",
   "title": "Cloudflare R2",
-  "description": "Manage Cloudflare R2 bucket objects",
+  "description": "Manage Cloudflare R2 bucket files",
   "icon": "cloudflare.svg",
   "author": "bopomofo",
   "categories": ["Developer Tools"],
@@ -11,7 +11,7 @@
     {
       "name": "index",
       "title": "Cloudflare R2 Manager",
-      "description": "Browse and manage R2 bucket objects",
+      "description": "Browse and manage R2 bucket files",
       "mode": "view"
     },
     {

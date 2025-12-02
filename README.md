@@ -1,17 +1,17 @@
 # Cloudflare R2
 
-A Raycast extension to manage Cloudflare R2 bucket objects.
+A Raycast extension to manage Cloudflare R2 bucket files.
 
 [中文文档](./README_CN.md)
 
 ## Features
 
-- **Grid View**: Display all objects in a 5-column grid layout with image previews
-- **Upload Files**: Upload local files to R2 bucket (⌘+U)
+- **Grid View**: Display all files in a 5-column grid layout with image previews
+- **Upload Files**: Upload any local files to R2 bucket (⌘+U)
 - **Upload from Clipboard**: Quick upload clipboard images to R2 and copy URL
 - **Preview**: Open file in browser
-- **Copy URL**: Copy public URL or presigned URL (1 hour valid)
-- **Delete**: Delete objects from bucket
+- **Copy URL**: Copy public URL or presigned URL
+- **Delete**: Delete files from bucket
 
 ## Configuration
 
@@ -37,7 +37,7 @@ You need to configure the following preferences:
 
 ### Cloudflare R2 Manager
 
-Browse and manage R2 bucket objects in a grid view.
+Browse and manage R2 bucket files in a grid view.
 
 **Shortcuts:**
 - `Enter` - Preview file
@@ -52,8 +52,8 @@ Quick upload clipboard image to R2 and automatically copy the URL.
 ## Notes
 
 - Files are renamed with UUID to prevent URL guessing
-- Objects are sorted by upload time (newest first)
-- Supports common image formats: PNG, JPG, JPEG, GIF, WebP, SVG, ICO, BMP
+- Files are sorted by upload time (newest first)
+- Clipboard upload supports image formats only: PNG, JPG, JPEG, GIF, WebP, SVG, ICO, BMP
 
 ## License
 

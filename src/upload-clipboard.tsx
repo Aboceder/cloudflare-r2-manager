@@ -1,4 +1,4 @@
-import { Clipboard, showToast, Toast, showHUD } from "@raycast/api";
+import { Clipboard, showToast, Toast, showHUD, open } from "@raycast/api";
 import {
   uploadObject,
   getPublicUrl,
@@ -76,6 +76,7 @@ export default async function Command() {
     const finalUrl = publicUrl || (await getPresignedUrl(fileName));
 
     await Clipboard.copy(finalUrl);
+    await open("raycast://confetti");
     await showHUD("Uploaded & URL copied 🎉");
   } catch (error) {
     toast.style = Toast.Style.Failure;
