@@ -52,11 +52,18 @@ export async function listObjects(): Promise<_Object[]> {
 }
 
 export async function deleteObject(key: string): Promise<void> {
-  const command = new DeleteObjectCommand({ Bucket: getBucketName(), Key: key });
+  const command = new DeleteObjectCommand({
+    Bucket: getBucketName(),
+    Key: key,
+  });
   await getClient().send(command);
 }
 
-export async function uploadObject(key: string, body: Buffer, contentType?: string): Promise<void> {
+export async function uploadObject(
+  key: string,
+  body: Buffer,
+  contentType?: string,
+): Promise<void> {
   const command = new PutObjectCommand({
     Bucket: getBucketName(),
     Key: key,
@@ -66,7 +73,10 @@ export async function uploadObject(key: string, body: Buffer, contentType?: stri
   await getClient().send(command);
 }
 
-export async function getPresignedUrl(key: string, expiresIn = 3600): Promise<string> {
+export async function getPresignedUrl(
+  key: string,
+  expiresIn = 3600,
+): Promise<string> {
   const command = new GetObjectCommand({ Bucket: getBucketName(), Key: key });
   return getSignedUrl(getClient(), command, { expiresIn });
 }

@@ -3,8 +3,8 @@
   "name": "cloudflare-r2",
   "title": "Cloudflare R2",
   "description": "Manage Cloudflare R2 bucket files",
-  "icon": "cloudflare.svg",
-  "author": "bopomofo",
+  "icon": "Cloudflare.png",
+  "author": "Aboceder",
   "categories": ["Developer Tools"],
   "license": "MIT",
   "commands": [

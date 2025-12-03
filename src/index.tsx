@@ -13,10 +13,17 @@ import {
   useNavigation,
 } from "@raycast/api";
 import { useState, useEffect, useCallback } from "react";
-import { listObjects, deleteObject, uploadObject, getPublicUrl, getPresignedUrl, getContentType, generateFileName } from "./lib/r2-client";
+import {
+  listObjects,
+  deleteObject,
+  uploadObject,
+  getPublicUrl,
+  getPresignedUrl,
+  getContentType,
+  generateFileName,
+} from "./lib/r2-client";
 import type { _Object } from "@aws-sdk/client-s3";
 import * as fs from "fs";
-import * as path from "path";
 
 interface ObjectWithUrl extends _Object {
   previewUrl?: string;
@@ -34,13 +41,18 @@ function UploadForm({ onUploadSuccess }: { onUploadSuccess: () => void }) {
   const { pop } = useNavigation();
 
   async function handleSubmit(values: { files: string[] }) {
-    const files = values.files.filter((f) => fs.existsSync(f) && fs.lstatSync(f).isFile());
+    const files = values.files.filter(
+      (f) => fs.existsSync(f) && fs.lstatSync(f).isFile(),
+    );
     if (files.length === 0) {
       showToast({ style: Toast.Style.Failure, title: "Please select files" });
       return;
     }
 
-    const toast = await showToast({ style: Toast.Style.Animated, title: "Uploading..." });
+    const toast = await showToast({
+      style: Toast.Style.Animated,
+      title: "Uploading...",
+    });
     try {
       for (const filePath of files) {
         const fileName = generateFileName(filePath);
@@ -64,7 +76,11 @@ function UploadForm({ onUploadSuccess }: { onUploadSuccess: () => void }) {
     <Form
       actions={
         <ActionPanel>
-          <Action.SubmitForm title="Upload" icon={Icon.Upload} onSubmit={handleSubmit} />
+          <Action.SubmitForm
+            title="Upload"
+            icon={Icon.Upload}
+            onSubmit={handleSubmit}
+          />
         </ActionPanel>
       }
     >
@@ -91,11 +107,15 @@ export default function Command() {
           const publicUrl = getPublicUrl(obj.Key!);
           const previewUrl = publicUrl || (await getPresignedUrl(obj.Key!));
           return { ...obj, previewUrl };
-        })
+        }),
       );
       setObjects(withUrls);
     } catch (error) {
-      showToast({ style: Toast.Style.Failure, title: "Load failed", message: String(error) });
+      showToast({
+        style: Toast.Style.Failure,
+        title: "Load failed",
+        message: String(error),
+      });
     } finally {
       setIsLoading(false);
     }
@@ -113,7 +133,10 @@ export default function Command() {
     });
     if (!confirmed) return;
 
-    const toast = await showToast({ style: Toast.Style.Animated, title: "Deleting..." });
+    const toast = await showToast({
+      style: Toast.Style.Animated,
+      title: "Deleting...",
+    });
     try {
       await deleteObject(key);
       toast.style = Toast.Style.Success;
@@ -158,7 +181,12 @@ export default function Command() {
   );
 
   return (
-    <Grid columns={5} inset={Grid.Inset.Medium} isLoading={isLoading} searchBarPlaceholder="Search objects...">
+    <Grid
+      columns={5}
+      inset={Grid.Inset.Medium}
+      isLoading={isLoading}
+      searchBarPlaceholder="Search objects..."
+    >
       <Grid.EmptyView
         title="No Objects"
         description="Press Enter to upload files"
@@ -172,7 +200,11 @@ export default function Command() {
           content={{ source: obj.previewUrl ?? Icon.Document }}
           actions={
             <ActionPanel>
-              <Action title="Preview" icon={Icon.Eye} onAction={() => handlePreview(obj.Key!)} />
+              <Action
+                title="Preview"
+                icon={Icon.Eye}
+                onAction={() => handlePreview(obj.Key!)}
+              />
               <Action
                 title="Copy URL"
                 icon={Icon.Link}
